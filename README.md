@@ -41,6 +41,12 @@ pozitif bir ihbar, masum bir alan adının kapatılmasına yol açabilir.
 | 2 | **Abuse contact mail** | RDAP'ten bulunan abuse adresine, İngilizce rapor dolu bir `mailto:` açar. |
 | 3 | **USOM ihbar** | `ihbar@usom.gov.tr` adresine, Türkçe rapor dolu bir `mailto:` açar. |
 
+> **Webmail kullanıyorsanız:** `mailto:` bağlantıları işletim sisteminin
+> varsayılan posta uygulamasını açar (Windows'ta genellikle Outlook). Mailbux,
+> Gmail gibi tarayıcı tabanlı bir posta kullanıyorsanız butonlar yerine
+> sayfanın altındaki **açılır önizlemeleri** kullanın: alıcı, konu ve gövde
+> ayrı ayrı kopyalanabilir kutulardadır.
+
 ---
 
 ## Kurulum

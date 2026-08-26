@@ -169,7 +169,20 @@ if recon:
                     + "\n".join(f"- {s}" for s in cfform.MANUAL_STEPS))
 
     # --------------------------------------------------------------- preview
-    with st.expander("Abuse mail (English)"):
-        st.text(f"To: {abuse_email or '-'}\nSubject: {subject_en}\n\n{body_en}")
-    with st.expander("USOM ihbari (Turkce)"):
-        st.text(f"To: {report.USOM_EMAIL}\nSubject: {subject_tr}\n\n{body_tr}")
+    # st.code her blogun sag ustune bir kopyala dugmesi koyar. Webmail
+    # (Mailbux, Gmail vb.) kullanirken mailto: yerine buradan kopyalayip
+    # yapistirmak en guvenlisi -- isletim sisteminin varsayilan posta
+    # uygulamasina hic dokunmaz.
+    def show_mail(title: str, to: str, subject: str, body: str) -> None:
+        with st.expander(title):
+            st.caption("To")
+            st.code(to, language=None)
+            st.caption("Subject")
+            st.code(subject, language=None)
+            st.caption("Body")
+            st.code(body, language=None)
+
+    show_mail("Abuse mail (English) - copy & paste",
+              abuse_email or "-", subject_en, body_en)
+    show_mail("USOM ihbari (Turkce) - kopyala & yapistir",
+              report.USOM_EMAIL, subject_tr, body_tr)
